@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADEA - AI Student Assistant</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  text-align: center;
+  padding: 40px;
+}
+
+select, input {
+  padding: 10px;
+  margin: 10px;
+}
+
+button {
+  padding: 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #22c55e;
+  color: white;
+  border: none;
+}
+
+#chat {
+  display: none;
+  margin-top: 30px;
+}
+
+#messages {
+  border: 1px solid white;
+  padding: 15px;
+  margin: 20px;
+  min-height: 100px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚀 ADEA</h1>
+<p>AI-Driven Education Assistant</p>
+
+<h3>Select your University</h3>
+
+<select id="uni">
+  <option value="Spartan">MSU - Spartan 🛡️</option>
+  <option value="Wolverine">Michigan - Wolverine 🐾</option>
+  <option value="Bruin">UCLA - Bruin 🐻</option>
+  <option value="Longhorn">Texas - Longhorn 🤘</option>
+</select>
+
+<br><br>
+
+<button onclick="launch()">🎤 Launch AI</button>
+
+<div id="chat">
+  <h2 id="title"></h2>
+
+  <div id="messages"></div>
+
+  <input id="input" placeholder="Ask something...">
+  <button onclick="send()">Send</button>
+
+  <br><br>
+  <button onclick="voice()">🎤 Voice</button>
+</div>
+
+<script>
+let mascot = "Spartan";
+
+function launch(){
+  mascot = document.getElementById("uni").value;
+  document.getElementById("chat").style.display = "block";
+  document.getElementById("title").innerText = mascot + " ADEA";
+}
+
+function send(){
+  let input = document.getElementById("input");
+  let msg = input.value;
+
+  let box = document.getElementById("messages");
+
+  box.innerHTML += "<p><b>You:</b> " + msg + "</p>";
+  box.innerHTML += "<p><b>" + mascot + ":</b> I can help you with that!</p>";
+
+  input.value = "";
+}
+
+function voice(){
+  if (!('webkitSpeechRecognition' in window)){
+    alert("Use Chrome for voice!");
+    return;
+  }
+
+  let rec = new webkitSpeechRecognition();
+  rec.lang = "en-US";
+
+  rec.onresult = function(event){
+    document.getElementById("input").value = event.results[0][0].transcript;
+  };
+
+  rec.start();
+}
+</script>
+
+</body>
+</html>
